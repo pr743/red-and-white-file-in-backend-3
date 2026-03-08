@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevBlog</title>
+
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="https://cdn-icons-gif.flaticon.com/14447/14447642.gif">
+
+</head>
+
+<body>
+
+<%- include("../partials/header") %>
+
+<div class="container">
+
+<div class="blog-content">
+
+<h1><%= blog.title %></h1>
+
+<p class="author">
+Author: <%= blog.author.name %>
+</p>
+
+<hr>
+
+<p class="blog-text">
+<%= blog.content %>
+</p>
+
+<div class="blog-footer">
+
+<p>❤️ Likes: <span id="like-count"><%= blog.likes %></span></p>
+
+<% if(session && session.userId){ %>
+
+<button id="like-btn" onclick="likeBlog()" class="btn btn-primary">
+👍 Like
+</button>
+
+<% } else { %>
+
+<p>
+<a href="/login">Login</a> to like this blog
+</p>
+
+<% } %>
+
+</div>
+<hr>
+<div class="comment-section">
+
+<h3>💬 Comments</h3>
+
+<% if(session && session.userId){ %>
+
+<form action="/comment/<%= blog._id %>" method="POST" class="comment-form">
+
+<textarea 
+name="comment" 
+required 
+placeholder="Write comment..."
+></textarea>
+
+<button class="btn btn-primary">
+Post Comment
+</button>
+
+</form>
+
+<% } else { %>
+
+<p>
+Please <a href="/login">login</a> to comment
+</p>
+
+<% } %>
+
+<hr>
+
+<% if(blog.comments.length === 0){ %>
+
+<p>No comments yet. Be the first!</p>
+
+<% } %>
+
+<% blog.comments.forEach(comment=>{ %>
+
+<div class="comment-box">
+
+<div class="comment-header">
+
+<strong><%= comment.author.name %></strong>
+
+<span class="date">
+<%= comment.createdAt.toDateString() %>
+</span>
+
+</div>
+
+<p class="comment-text">
+<%= comment.text %>
+</p>
+
+<% if(session && session.userId == comment.author._id){ %>
+
+<a href="/comment/delete/<%= comment._id %>" class="delete-btn">
+Delete
+</a>
+
+<% } %>
+
+</div>
+
+<% }) %>
+
+</div>
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+<script>
+
+function likeBlog(){
+
+const btn = document.getElementById("like-btn");
+
+fetch("/like/<%= blog._id %>",{
+method:"POST"
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("like-count").innerText = data.likes;
+
+if(data.status === "liked"){
+btn.innerText = "👍 Liked";
+btn.disabled = true;
+}
+
+if(data.status === "already"){
+btn.innerText = "👍 Already Liked";
+btn.disabled = true;
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

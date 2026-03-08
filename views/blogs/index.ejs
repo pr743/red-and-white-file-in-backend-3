@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevBlog All Blogs</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/128/6114/6114045.png">
+</head>
+
+<body>
+
+<%- include("../partials/header") %>
+
+<div class="container">
+
+<div class="page-title">
+<h1>Latest Blogs</h1>
+<p>Explore ideas, tutorials and developer stories</p>
+</div>
+
+<div class="blog-grid">
+
+<% blogs.forEach(blog => { %>
+
+<div class="blog-card">
+
+<div class="blog-info">
+
+<h3 class="blog-title">
+<a href="/blogs/<%= blog._id %>">
+<%= blog.title %>
+</a>
+</h3>
+
+<p class="blog-author">
+✍ Author: <%= blog.author.name %>
+</p>
+
+<p class="blog-actions">
+<a href="/blogs/<%= blog._id %>" class="btn btn-primary">Read Blog</a>
+</p>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>

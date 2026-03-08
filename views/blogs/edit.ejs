@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Blog</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/128/2297/2297885.png">
+</head>
+<body>
+
+<%- include("../partials/header") %>
+
+<div class="container">
+
+<h2>Edit Blog</h2>
+
+<form action="/update/<%= blog._id %>" method="POST">
+
+<input
+type="text"
+name="title"
+value="<%= blog.title %>"
+required
+>
+
+<textarea
+name="content"
+required
+><%= blog.content %></textarea>
+
+<button type="submit">Update Blog</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

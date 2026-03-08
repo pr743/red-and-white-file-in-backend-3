@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Create Blog</title>
+
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/128/19037/19037559.png">
+
+</head>
+
+<body>
+
+<%- include("../partials/header") %>
+
+<div class="container">
+
+<div class="form-card">
+
+<h2>Create New Blog</h2>
+
+<form action="/create" method="POST">
+
+<label>Blog Title</label>
+<input type="text" name="title" placeholder="Enter blog title" required>
+
+<label>Blog Content</label>
+<textarea name="content" placeholder="Write your blog here..." required></textarea>
+
+<button type="submit" class="btn-primary">Publish Blog</button>
+
+</form>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>

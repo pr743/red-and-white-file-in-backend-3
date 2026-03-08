@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>DevBlog Header</title>
+</head>
+<body>
+    <header class="navbar">
+
+<div class="nav-container">
+
+<div class="logo">
+<a href="/">DevBlog</a>
+</div>
+
+
+<div class="menu-toggle" onclick="toggleMenu()"  id="mobile-menu-btn">
+☰
+</div>
+
+<nav class="nav-links" id="nav-menu">
+<a href="/">Home</a>
+<% if(session && session.userId){ %>
+<a href="/dashboard">Dashboard</a>
+
+<span class="user-name">
+<%= session.username %>
+</span>
+
+<a href="/logout">Logout</a>
+
+<% } else { %>
+
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+
+<% } %>
+
+<a href="/create">Create Blog</a>   
+</nav>
+</div>
+
+</header>
+
+<script>
+function toggleMenu() {
+ const navMenu = document.getElementById("nav-menu");
+ const menuBtn = document.getElementById("mobile-menu-btn");
+
+
+ navMenu.classList.toggle("active");
+
+ if(navMenu.classList.contains("active")){
+    menuBtn.innerHTML = '✕';
+    menuBtn.style.color = '#00ffae';
+ }else{
+    menuBtn.innerHTML = '☰';
+   menuBtn.style.color = 'white';
+ }
+ 
+
+ document.addEventListener('click', function(event) {
+        const navMenu = document.getElementById('nav-menu');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        if (!menuBtn.contains(event.target) && !navMenu.contains(event.target)) {
+            navMenu.classList.remove('active');
+            menuBtn.innerHTML = '☰';
+            menuBtn.style.color = 'white';
+        }
+    });
+}
+</script>
+    
+</body>
+</html>

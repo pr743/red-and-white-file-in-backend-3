@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | DevBlog</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/128/10154/10154934.png">
+</head>
+
+<body>
+
+<%- include("../partials/header") %>
+
+<div class="container">
+
+<div class="auth-card">
+
+<h2>Create Account</h2>
+<p class="auth-subtitle">Start writing your blogs today</p>
+
+<form action="/register" method="POST">
+
+<input type="text" name="name" placeholder="Enter your name" required>
+
+<input type="email" name="email" placeholder="Enter your email" required>
+
+<input type="password" name="password" placeholder="Create password" required>
+
+<button type="submit" class="btn-primary">Register</button>
+
+</form>
+
+<p class="auth-switch">
+Already have an account?
+<a href="/login">Login here</a>
+</p>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>
