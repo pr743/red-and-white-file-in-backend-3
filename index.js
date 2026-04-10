@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const session = require("express-session");
 const connectDB = require("./config/db");
@@ -8,7 +10,16 @@ const sessionMiddleware = require("./middleware/sessionMiddleware");
 
 const app = express();
 
+const dns = require("dns");
+
+
+
 connectDB();
+
+
+
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
 
 app.set("view engine", "ejs");
 
@@ -19,7 +30,7 @@ app.use(express.static("public"));
 
 app.use(
   session({
-    secret: "prince1430",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false
   })
@@ -32,7 +43,7 @@ app.use("/", blogRoutes);
 
 
 
-const PORT = 7000;
+const PORT = process.env.PORT || 7000;
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
