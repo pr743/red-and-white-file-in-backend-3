@@ -101,11 +101,6 @@ SESSION_SECRET=your_secret_key
 
 ---
 
-## 📸 Screenshots
-
-(Add your UI screenshots here)
-
----
 
 ## 📈 Future Improvements
 
